@@ -99,3 +99,12 @@ This project is licensed under the MIT License for scripts and tools. Documentat
 These modifications are intended for educational purposes and off-road use only. Using them on public roads may pose significant safety risks and could violate local laws or regulations.
 
 By proceeding, you accept all responsibility for any consequences, including damage to your ABS module, vehicle, or other components. Ensure you are equipped to recover the module from bootloader mode or replace it if necessary.
+
+## VCDS label files
+
+`vcds_labels/` holds VCDS label files for the TRW450 units:
+
+- `3AA-614-109.lbl` — ABS/ESP (J104): measuring blocks, basic settings, long coding and adaptation channels
+- `3AA-907-801.lbl` — Electric parking brake (J540): measuring blocks, basic settings, coding and adaptation channels
+
+Copy them into the `Labels` folder of your VCDS installation.

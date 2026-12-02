@@ -1,0 +1,545 @@
+001,0,Current Wheel Speed
+001,1,Speed Sensor,Front Left (G47),Range: 0.0...255.0 km/h
+001,2,Speed Sensor,Front Right (G45),Range: 0.0...255.0 km/h
+001,3,Speed Sensor,Rear Left (G46),Range: 0.0...255.0 km/h
+001,4,Speed Sensor,Rear Right (G44),Range: 0.0...255.0 km/h
+002,0,Production Flag / All-Wheel Drive Coupling (J492)
+002,1,Production,Flag,1 = End-of-Line Data written
+002,2,AWD Coupling,Status Bits,Shown only on 4Motion\nxxxxx1 = Warning Lamp\nxxxx1x = Limp Mode\nxxx1xx = Clutch fully open\nxx1xxx = Stiffness Fault\nx1xxxx = Overtemperature\n1xxxxx = Clutch Fault
+002,3,AWD Coupling,Torque (raw),Nm = raw x 7 - 896 (Allrad_1)
+B001,0,Brake System Bleeding
+B001,1,Status, , 
+B001,2, , , 
+B001,3, , , 
+B001,4, , , 
+003,0,Switches and Warning Lights
+003,1,Clutch (F36),& Interlock (N110),1x = Clutch Pedal Switch operated\nx1 = Interlock Switch active (P/N)
+003,2,Brake System,Warning L. (K118)
+003,3,ABS,Warning L. (K47)
+003,4,ASR/ESP,Warning L. (K155)
+004,0,Steering Angle / Lateral Acceleration / Rotation Rate
+004,1,Steering Angle,Sensor (G85),Range: -720.0...+720.0 °\nTolerance (when straight): ±2.5 °
+004,2,Lateral Acc.,Sensor (G200),Specification (Standing): ± 1.5 m/s²
+004,3,Rotation Rate,Sensor (G202),Range: -69.0...+69.0 °/s\nSpecification: ± 1.5 °/s
+004,4,Longitudinal,Acc. Sensor (G251),Specification: ± 1.5 m/s²
+005,0,Brake Pressure && Steering Angle Sensor Status
+005,1,Brake Pressure,Sensor (G201),Specification: ± 3.0 bar
+005,2,Steering Angle,Sensor (G85) Status,Range: Initialised/N. Initialised/Implausible
+005,3,ASR/ESP-Button,(E256),Range: ON/OFF
+005,4,Brake Light,Switch (F),Signal from Engine Control Module (CAN)
+006,0,Voltage Supply
+006,1,Voltage,Terminal 15
+006,2,Voltage,Term.30 (Valves),Range: 0.0...20.5 V
+006,3,Voltage,Term.30 (Logic),Range: 0.0...20.5 V
+006,4,Voltage,Pump Motor,Range: 0.0...20.5 V
+007,0,EDS Shut-Off / Hydraulic Unit Temperature
+007,1,EDS Shut-Off,(Overtemp.),1xxx = Front Left\nx1xx = Front Right\nxx1x = Rear Left\nxxx1 = Rear Right
+007,2,Hydraulic Unit,Temp. (calculated),Model Value (no Sensor); starts at 20 °C
+008,0,Adaptation Status
+008,1,Adaptation,Overboost,= Adaptation Channel 021
+008,2,Adaptation,Hold Thresholds,= Adaptation Channel 031/033
+008,3,Adaptation,Vacuum Level
+009,0,Brake Booster / Brake Pressure / Intake Manifold Pressure
+009,1,Brake Booster,Vacuum,Shown only when HBV is adapted (Channel 061)
+009,2,Brake Pressure,Sensor (G201)
+009,3,Vacuum Pressure,Regulator,HBV Boost active/not active; Undefined = HBV not adapted
+009,4,Intake Manifold,Pressure,From Engine Control Module (Motor_10)
+010,0,Trailer Stabilization / Input Signals
+010,1,Trailer,Stabilization,Trailer detected / not detected (Gateway Signal)\nBlank = Trailer Stabilization not adapted (Channel 056)
+010,2,Input,Signals,1xx = Wipers ON\nx1x = Drivers Door OPEN\nxx1 = Reverse Gear ENGAGED
+011,0,Speed Encoder Errors (Front Left)
+011,1,Encoder Errors,(G47) Minimum
+011,2,Encoder Errors,(G47) Maximum
+011,3,Encoder Errors,(G47) Average
+012,0,Speed Encoder Errors (Front Right)
+012,1,Encoder Errors,(G45) Minimum
+012,2,Encoder Errors,(G45) Maximum
+012,3,Encoder Errors,(G45) Average
+013,0,Speed Encoder Errors (Rear Left)
+013,1,Encoder Errors,(G46) Minimum
+013,2,Encoder Errors,(G46) Maximum
+013,3,Encoder Errors,(G46) Average
+014,0,Speed Encoder Errors (Rear Right)
+014,1,Encoder Errors,(G44) Minimum
+014,2,Encoder Errors,(G44) Maximum
+014,3,Encoder Errors,(G44) Average
+015,0,Offroad Mode / Hill Descent Control (HDC)
+015,1,Offroad Mode,Active,Needs Offroad Licence (Coding Byte 00 Bit 2)
+015,2,Offroad/HDC,Telltale
+015,3,Hill Descent,Control Active
+015,4,Road,Gradient
+016,0,Tire Pressure Monitoring - Last Resets
+016,1,Mileage at,Last Reset,x 10 km
+016,2,Mileage at,Reset -2,x 10 km
+016,3,Mileage at,Reset -3,x 10 km
+016,4,Mileage at,Reset -4,x 10 km
+017,0,Tire Pressure Monitoring - Last Warnings
+017,1,Mileage at,Last Warning,x 10 km
+017,2,Mileage at,Warning -2,x 10 km
+017,3,Mileage at,Warning -3,x 10 km
+017,4,Mileage at,Warning -4,x 10 km
+018,0,Tire Pressure Monitoring (TPMS) III
+018,1,TPMS Button,Status,Range: Operated/Not Oper.
+018,3,TPMS,Learning,Internal Value (probably Learning Progress)
+019,0,Platform Checks
+019,1,Kombi Platform,,Regions\n0 Deutschland\n1 Europa\n2 USA \n3Canada \n4 UK \n5 Japan \n6 Saudi Arabia \n7 Australia
+019,2,Engine,Displacement L,Range: 0.9...255.0
+019,3,GearBox Code,,GearBox Codes\n 11 DSG \n 12 Unknown
+019,4,Engine KW
+049,0,Wheel Size checks
+049,1,Status
+049,2,Wheel Circ Cluster
+049,3,Wheel Circ ABS
+050,0,Adaptation Echo
+050,1,Adaptation,Overboost,= Channel 021
+050,2,Adaptation,Brake Disc Wiper,= Channel 055
+050,3,Adaptation,Steering Interface,= Channel 057 (DSR)
+050,4,Adaptation,Brake Booster,= Channel 061 (HBV)
+053,0,ESP-Off Lamp / ASR-ESP Warning Lamp
+053,3,ESP-Off,Lamp/Message,Range: Lamp ON/ Lamp OFF
+053,4,ASR/ESP,Warning L. (K155),Range: ON/OFF
+060,0,Start/Stop
+060,1,Start/Stop,Status Bits,Needs Start/Stop coded (Coding Byte 01 Bit 3)
+062,0,Event Counter
+062,1,Event,Count
+062,2,Mileage at,First Event
+062,3,Mileage at,Last Event
+070,0,Function Shut-Off Status (Basic Settings 070...073)
+070,1,ESP-Status,,Range: Activated/Not Activated\nToggled by Basic Setting 070
+070,2,ASR-Status,,Range: Activated/Not Activated\nToggled by Basic Setting 071
+070,3,EDS-Status,,Range: Activated/Not Activated\nToggled by Basic Setting 072
+070,4,Auto-Hold,Status,Range: Activated/Not Activated\nToggled by Basic Setting 073
+071,0,Function Shut-Off Status (Basic Settings 074/075) / PLA
+071,1,Ext. Deceleration,Input (EPB/ACC),Range: Activated/Not Activated\nToggled by Basic Setting 074
+071,2,Ext. Deceleration,Actuation,Range: Activated/Not Activated\nToggled by Basic Setting 075; also needs Hardware Support
+071,3,Park Steer,Assist (PLA),= Adaptation Channel 094
+111,0,Tire Pressure Monitoring (see Group 238)
+112,0,Not supported by this Firmware
+113,0,Last Events (see Group 240)
+114,0,Last Events (see Group 241)
+118,0,Park Steer Assist (see Group 245)
+125,0,CAN-Databus Powertrain (Communication)
+125,1,Engine,Electronics,Range: Engine 1/Engine 0\nSpecification: Engine 1
+125,2,Transmission,Electronics (J104),Range: Transm. 1/Transm. 0
+125,3,Instrument Cluster,(J285),Range: Instruments 1/Instruments 0\nSpecification: Instruments 1
+125,4,Steering Angle,Sensor (G85),Range: Steer. ang. 1/Steer. ang. 0\nSpecification: Steer. ang. 1
+126,0,CAN-Databus Powertrain (Communication)
+126,1,Gateway,(J533),Range: Gateway 1/Gateway 0\nSpecification: Gateway 1
+126,2,Airbag,(J234),Range: Airbag 1/Airbag 0\nSpecification: Airbag 1
+126,3,All-Wheel,Drive (J492),Range: AWD 1/AWD 0\nSpecification: AWD 1
+126,4,Parking Brake,(J540),Range: EPB 1/EPB 0\nSpecification: EPB 1
+127,0,CAN-Databus Powertrain (Communication)
+127,1,Bus Node,(optional),Shown only when coded
+127,2,Immobilizer,,Range: Immobilizer 1/Immobilizer 0\nSpecification: Immobilizer 1
+127,3,Steering Aid,(J500),Range: Steering 1/Steering 0\nShown only when DSR is adapted (Channel 057)
+127,4,Park/Steer,Assist (J791),Shown only when PLA is adapted (Channel 094)
+207,0,Brake Disc Temperature (calculated)
+207,1,Brake Disc,Front Left,Model Value (no Sensor); Wheel Order assumed
+207,2,Brake Disc,Front Right
+207,3,Brake Disc,Rear Left
+207,4,Brake Disc,Rear Right
+208,0,Brake Pressure Sensor (G201) Signals
+208,1,G201,Signal 1,Rises with Pressure
+208,2,G201,Signal 2,Falls with Pressure (inverted)
+208,3,Sensor,Supply Voltage,Approx. 5 V
+210,0,Stored Fault Events 1...4
+210,1,Fault Event,1,Internal Event Number
+210,2,Fault Event,2
+210,3,Fault Event,3
+210,4,Fault Event,4
+211,0,Stored Fault Events 5...8
+211,1,Fault Event,5,Internal Event Number
+211,2,Fault Event,6
+211,3,Fault Event,7
+211,4,Fault Event,8
+215,0,EEPROM Re-Initialisation History
+215,1,Re-Init,Cause (newest)
+215,2,Re-Init,Cause -1
+215,3,Re-Init,Cause -2
+215,4,Re-Init,Cause -3
+219,0,VIN Fragment received via CAN
+219,1,VIN,Model + last 5
+220,0,Software / Bootloader Identification
+220,1,Bootloader,and Software ID
+221,0,Tire Pressure Monitoring Software ID
+221,1,TPMS Library,Version
+222,0,Diagnostic Access State
+222,1,Compatibility,Check Mode
+222,2,Login,State
+223,0,ECU Serial Number
+223,1,Serial,Number
+224,0,ABS / EPB Pairing Check
+224,1,ABS / EPB,Ident Byte 1,0xAAEE: AA = ABS Byte; EE = EPB Echo; equal = paired
+224,2,ABS / EPB,Ident Byte 2
+224,3,ABS / EPB,Ident Byte 3
+224,4,ABS / EPB,Ident Byte 4
+235,0,Tire Pressure Monitoring - Internal Values
+236,0,Tire Pressure Monitoring - Internal Values
+237,0,Tire Pressure Monitoring - Internal Values
+238,0,Tire Pressure Monitoring - Internal Values
+240,0,Mileage at End of last Event
+240,1,Ext. Decel.,Event End,km
+240,2,Brake Request,Event End,km
+240,3,HBV Boost,Event End,km
+240,4,Ext. Decel.,Event 2 End,km
+241,0,Brake Disc Wiper / Trailer Stabilization
+241,2,Brake Disc,Wiping Active
+241,3,Trailer Stab.,Last End,Mileage (km)
+241,4,Disc Wiping,Last End,Mileage (km)
+245,0,Park Steer Assist (PLA) Interface
+245,1,PLA,Bremse_9 Output
+245,2,PLA,Bremse_9 Abort
+245,3,PLA,PLA_1 Status
+245,4,PLA,EPS Status (LH2)
+B042,0,Tire Pressure Monitoring System (TPMS) Reset
+B042,1,Tire Pressure,Monitoring System
+B042,2, , , 
+B042,3,Reset Status
+B042,4, , , 
+B042,11,Resetting the Tire Pressure Monitoring System (TPMS) through this
+B042,12,Basic Setting will erase all learned Values and active Warnings.
+B042,13,It can also be used in cases where TPMS has been retroffitted but
+B042,14,the required TPMS Button is not installed yet.
+B060,0,Adjustment of Steering Angle Sensor (G85)
+B060,1,Adjustment
+B060,2,Adjustment,Status,Specification: OK
+B060,3,Steering Angle,Sensor (G85),Range: -720.0...+720.0 °\nTolerance (when straight): ±2.5 °
+B061,0,Adjustment of Rotation Rate & Lateral/Longit. Acc. Sensor (G200/G202/G251)
+B061,1,Adjustment
+B061,2,Adjustment,Status,Specification: OK
+B066,0,Adjustment of Brake Pressure Sensor (G201)
+B066,1,Adjustment
+B066,2,Adjustment,Status,Specification: OK
+B066,3,Brake Pressure,Sensor (G201),Specification: ± 7.0 bar
+B070,0,ESP (Yaw Control) Shut-Off Toggle
+B070,1,ESP-Status,,Range: Activated/Not Activated
+B070,11,Each Start toggles the ESP Yaw Control Shut-Off Bit (stored in EEPROM).
+B070,12,ABS/ASR/EDS stay active. DTC 03264 is set while any Function is off.
+B070,13,Status: Measuring Block 070. The Firmware accepts Groups 070...075 only
+B070,14,after Security Access in a Development Session - not in a normal VCDS Session.
+B071,0,ASR (Traction Control) Shut-Off Toggle
+B071,2,ASR-Status,,Range: Activated/Not Activated
+B071,11,Each Start toggles the ASR Shut-Off Bit (Engine and Brake Intervention).
+B071,12,See Basic Setting 070 for Status; DTC and Access Notes.
+B072,0,EDS (Electronic Differential Lock) Shut-Off Toggle
+B072,3,EDS-Status,,Range: Activated/Not Activated
+B072,11,Each Start toggles the EDS Shut-Off Bit.
+B072,12,See Basic Setting 070 for Status; DTC and Access Notes.
+B073,0,Hydraulic Hold Shut-Off Toggle
+B073,4,Auto-Hold,Status,Range: Activated/Not Activated
+B073,11,Each Start toggles the Hydraulic Hold Shut-Off Bit.
+B073,12,See Basic Setting 070 for Status; DTC and Access Notes.
+B074,0,External Deceleration Input Shut-Off Toggle
+B074,1,Ext. Deceleration,Input (EPB/ACC),Range: Activated/Not Activated
+B074,11,Each Start toggles the Shut-Off Bit for external Deceleration Requests.
+B074,12,Status: Measuring Block 071. See Basic Setting 070 for Access Notes.
+B075,0,External Deceleration Actuation Shut-Off Toggle
+B075,2,Ext. Deceleration,Actuation,Range: Activated/Not Activated
+B075,11,Each Start toggles the Shut-Off Bit for external Deceleration Actuation.
+B075,12,Status: Measuring Block 071. See Basic Setting 070 for Access Notes.
+LC,00,0,ACC installed [needs Hardware Character 3/5/E]
+LC,00,1,High suspension for rough-road (from sw0022)
+LC,00,2,Offroad Mode / HDC licence ("Alltrack") [R-Firmware 0051/0061; not HW Char 4]
+LC,00,3,ESP early-entry Path B ("Alltrack Offroad") [R-Firmware: mandatory on stock 0061]
+LC,01,0,Active Wheel Speed Sensors (AK Protocol, Passat B7 type)
+LC,01,1,RHD
+LC,01,2,TPMS installed [needs Hardware Character D/E]
+LC,01,3,Start/Stop installed [needs a CarTable Row (Byte 02) that allows it]
+LC,01,4,Hill Hold Assist
+LC,01,5,High suspension for rough-road (to sw0022)
+LC,01,6,Front Assist Installed [needs Hardware Character 3/5/E]
+LC,01,7,Follow to Stop (DSG/ACC) [needs Hardware Character 3/5/E]
+LC,02,0~7,02,1.8 l 118 kW Manual
+LC,02,0~7,05,CCZB DSG 4Motion - 2.0 l 155 kW DSG 4Motion
+LC,02,0~7,08,3.6 l 220 kW DSG 4Motion
+LC,02,0~7,0B,2.0 l 103 kW Manual
+LC,02,0~7,0E,2.0 l 103 kW Manual 4Motion
+LC,02,0~7,11,2.0 l 125 kW DSG 4Motion
+LC,02,0~7,14,1.8 l 118 kW Manual (Market B)
+LC,02,0~7,17,2.0 l 155 kW DSG 4Motion (Market B)
+LC,02,0~7,1A,3.6 l 220 kW DSG 4Motion (Market B)
+LC,02,0~7,1D,2.0 l 103 kW Manual (Market B)
+LC,02,0~7,20,2.0 l 103 kW Manual 4Motion (Market B)
+LC,02,0~7,23,2.0 l 125 kW DSG 4Motion (Market B)
+LC,02,0~7,26,1.4 l 110 kW Manual
+LC,02,0~7,29,1.4 l 110 kW DSG
+LC,02,0~7,2C,1.4 l 110 kW Manual (Market B)
+LC,02,0~7,2F,1.4 l 110 kW DSG (Market B)
+LC,02,0~7,60,CGM+DSG [no such Row in any scanned Firmware - use E3]
+LC,02,0~7,65,1.4 l 90 kW DSG (Market B)
+LC,02,0~7,68,CAXA Manual - 1.4 l 90 kW Manual
+LC,02,0~7,6B,CAXA DSG - 1.4 l 90 kW DSG
+LC,02,0~7,6E,CDGA Manual - 1.4 l 110 kW Manual
+LC,02,0~7,71,CDGA/CZDA/1.4TSI DSG - 1.4 l 110 kW DSG
+LC,02,0~7,74,CDA+Manual - 1.8 l 118 kW Manual
+LC,02,0~7,77,2.0 l 103 kW DSG (Market B)
+LC,02,0~7,7A,CDAA DSG - 1.8 l 118 kW DSG
+LC,02,0~7,7D,1.8 l 118 kW Manual (Market B)
+LC,02,0~7,80,2.0 l 125 kW DSG (Market B)
+LC,02,0~7,83,1.8 l 118 kW DSG (Market B)
+LC,02,0~7,86,CCZB Manual - 2.0 l 155 kW Manual
+LC,02,0~7,89,CCZB DSG - 2.0 l 155 kW DSG
+LC,02,0~7,8C,2.0 l 155 kW Manual (Market B)
+LC,02,0~7,8F,CCTA/CBFA+DSG - 2.0 l 155 kW DSG (Market B)
+LC,02,0~7,92,0012: 3.6 l 191 kW DSG 4Motion / 0042: 1.6 l 77 kW DSG
+LC,02,0~7,95,3.6 l 220 kW DSG 4Motion (Market B)
+LC,02,0~7,98,3.6 l 206 kW Automatic (Market B)
+LC,02,0~7,9B,3.6 l 206 kW Automatic 4Motion (Market B)
+LC,02,0~7,9E,3.6 l 206 kW Automatic (Market B)
+LC,02,0~7,A1,3.6 l 206 kW Automatic 4Motion (Market B)
+LC,02,0~7,A4,BWS DSG 4Motion - 3.6 l 220 kW DSG 4Motion
+LC,02,0~7,A7,CAYC Manual - 1.6 l 77 kW Manual
+LC,02,0~7,AA,2.0 l 81 kW Manual
+LC,02,0~7,AD,2.0 l 81 kW DSG
+LC,02,0~7,B0,CFFB Manual - 2.0 l 103 kW Manual
+LC,02,0~7,B3,CFFB DSG - 2.0 l 103 kW DSG
+LC,02,0~7,B6,CFFB Manual 4Motion - 2.0 l 103 kW Manual 4Motion
+LC,02,0~7,B7,CAYC Manual [no such Row in any scanned Firmware - use A7]
+LC,02,0~7,B9,CFGB/CFGC Manual - 2.0 l 125 kW Manual
+LC,02,0~7,BC,CFGB/CFGC/CLLA DSG - 2.0 l 125 kW DSG
+LC,02,0~7,BF,CFGB/CFGC DSG 4Motion - 2.0 l 125 kW DSG 4Motion
+LC,02,0~7,C2,2.0 l 162 kW DSG 4Motion
+LC,02,0~7,C5,3.6 l 191 kW DSG 4Motion
+LC,02,0~7,C8,3.6 l 220 kW DSG 4Motion (Market B)
+LC,02,0~7,CB,3.6 l 206 kW Automatic 4Motion (Market B)
+LC,02,0~7,CE,3.6 l 206 kW Automatic (Market B)
+LC,02,0~7,D1,3.6 l 206 kW Automatic 4Motion (Market B)
+LC,02,0~7,D4,0012: 3.6 l 220 kW DSG 4Motion / 0042: 1.8 l 118 kW Automatic
+LC,02,0~7,D7,0012: 2.0 l 162 kW DSG 4Motion / 0042: 3.0 l 184 kW DSG
+LC,02,0~7,DA,1.4 l 96 kW DSG
+LC,02,0~7,DD,1.4 l 110 kW DSG
+LC,02,0~7,E0,1.8 l 118 kW DSG
+LC,02,0~7,E3,CGM+DSG - 2.0 l 155 kW DSG
+LC,02,0~7,E6,1.2 l 77 kW DSG
+C00,Brake Electronics (J104) Coding
+C01,General Options:
+C02,+0001024 = Tire Pressure Monitoring (PR-7K6) active/installed
+C03, 
+C04,To request a proper Coding Value for this Control Module please
+C05,Email Ross-Tech or your local Distrubutor. Make sure to include
+C06,a complete Auto-Scan (full VIN as well) of the Vehicle as well
+C07,as a short Description of what happened to the Car.
+C08, 
+C09,http://www.Ross-Tech.com/contact.html
+C10, 
+C11,Byte 02 selects the Vehicle Row (Engine/Gearbox/Brakes) in the Firmware's
+C12,Car Table. The Values are Firmware-Family specific: R-Firmware 0051/0061 uses
+C13,02...2F, N-Firmware 0012/0023/0024/0040/0042 uses 65...E6. A Value that is
+C14,not in the Table makes the whole Coding invalid (DTC 01044).
+C15,"Market B" Rows differ from their Twin only in a Market Byte; they include
+C16,the North-America-only Engines (CCTA/CBFA, 3.6 l 206 kW).
+C17,The Hardware Character is the Letter after "V" in the Component Field
+C18,(e.g. 450M VE70 = E). Coding Bits the Hardware does not license make the
+C19,whole Coding invalid: ACC/Front Assist/Follow to Stop need 3, 5 or E;
+C20,TPMS needs D or E; Offroad Licence needs any Character except 4.
+S00,Brake Electronics (J104) Security Access
+S01,40168 = Basic Setting Enabling
+S02,50403 = Adaptation Enabling (Channel 021 / Overboost)
+S03,70605 = Adaptation Enabling (Channel 094 / Park Steer Assist)
+A002,0,Tire Pressure Monitoring (iTPMS) - Sensitivity Trim
+A002,5,Tire Pressure Monitoring (iTPMS) - Sensitivity Trim
+A002,6,Trims an internal Threshold of the indirect TPMS (wheel-speed based).
+A002,7,0 = Default (Table Value)
+A002,8,1 = Default -2
+A002,9,2 = Default -1
+A002,10,3 = Default +1
+A002,11,Only has an Effect when TPMS is coded (LC Byte 01 Bit 2).
+A004,0,Tire Pressure Monitoring (iTPMS) - Calibration Group
+A004,5,Tire Pressure Monitoring (iTPMS) - Calibration Group
+A004,6,Selects one of two iTPMS Calibration Row Groups (Tire/Rim Family).
+A004,7,0 = Group A
+A004,8,1 = Group B
+A005,0,Tire Pressure Monitoring (iTPMS) - Display / Reset Mode
+A005,5,Tire Pressure Monitoring (iTPMS) - Display / Reset Mode
+A005,6,Range 0...7. Controls the iTPMS Warning-Lamp Rule and the Reset Path:
+A005,7,1 or 3 = alternative Warning-Lamp Code Rule
+A005,8,2 and above = automatic Reset Path enabled
+A005,9,2 = Flag in Bremse_RKA Frame set; Reset by Cluster Button blocked
+A016,0,Tire Pressure Monitoring (iTPMS) - Calibration Row
+A016,5,Tire Pressure Monitoring (iTPMS) - Calibration Row
+A016,6,Selects the iTPMS Calibration Row inside the Group set by Channel 004.
+A016,7,0 / 1 / 2 = Row Set 1 / 2 / 3
+A021,0,Overboost (OB) / Overload Operation
+A021,5,Overboost (OB) / Overload Operation
+A021,6,The Overboost Level specifies how the Hydraulic System will behave in
+A021,7,an Overload Sitation. Check the Data Plate for the Engine Type/PR-Code.
+A021,8, 
+A021,9,4 = PR-D31/D42/D4X/D4L/DB0
+A021,10,7 = PR-D2D/D2L/D34/D38/D48/D67/D91/D93/D94/DE2/M92
+A021,11, 
+A021,12,Firmware: sets the Brake Pressure at which ESP enters its per-Wheel
+A021,13,Pressure-Build Stage: 0...14 = 90...160 bar in 5 bar Steps (7 = 125 bar);
+A021,14,15 = 250 bar (never reached). Requires Security Access 50403.
+A023,0,Hill Descent Control (HDC) - Minimum Set Speed
+A023,5,Hill Descent Control (HDC) - Minimum Set Speed
+A023,6,Lowest Speed HDC will hold on a Descent; in km/h.
+A023,7,Range: 2...16 km/h (Values outside fall back to 2)
+A023,8,Only used on Alltrack (Offroad) Firmware; needs Offroad Licence (LC Byte 00 Bit 2).
+A031,0,Hydraulic Hold - Roll-Away Plausibility Thresholds
+A031,5,Hydraulic Hold - Roll-Away Plausibility Thresholds
+A031,6,Selects which Pair of Motion-Plausibility (Roll-Away) Thresholds the
+A031,7,Hydraulic Hold (Hill Hold / Auto-Hold) uses. Range 0...3.
+A031,8,Channels 031 and 033 write the same Value.
+A033,0,Hydraulic Hold - Roll-Away Plausibility Thresholds
+A033,5,Hydraulic Hold - Roll-Away Plausibility Thresholds
+A033,6,Same Setting as Channel 031 (both write the same Value). Range 0...3.
+A040,0,Start/Stop Hold - Road Grade Window
+A040,5,Start/Stop Hold - Road Grade Window
+A040,6,Enables the Road-Grade Window (Channels 041/042) for the Hold used
+A040,7,during an Engine Stop (Start/Stop). Also needs the EPB Signal.
+A040,8,0 = Grade Window off
+A040,9,1 = Grade Window on
+A041,0,Start/Stop Hold - Road Grade Window Lower Limit
+A041,5,Start/Stop Hold - Road Grade Window Lower Limit
+A041,6,Lower Limit of the Road-Grade Window (see Channel 040). Range 0...12;
+A041,7,approx. 2.5 % Grade per Step.
+A042,0,Start/Stop Hold - Road Grade Window Upper Limit
+A042,5,Start/Stop Hold - Road Grade Window Upper Limit
+A042,6,Upper Limit of the Road-Grade Window (see Channel 040). Range 0...12;
+A042,7,approx. 2.5 % Grade per Step. Values above 12 = 12.
+A044,0,Emergency Braking Signal (Bremse_5 BR5_Notbremsung)
+A044,5,Emergency Braking Signal (Bremse_5 BR5_Notbremsung)
+A044,6,Enables the Emergency-Braking Flag in Bremse_5 (CAN 0x4A8; Bit 44) that
+A044,7,Gateway/J519 can use for automatic Hazard Lights on Panic Braking.
+A044,8,The ABS sets it on hard Braking (Decel + large Speed Drop within 1 s)
+A044,9,or ABS active > 1.5 s.
+A044,10, 
+A044,11,0 = Emergency Braking Signal suppressed
+A044,12,1 = Emergency Braking Signal enabled [all known EEPROMs]
+A044,13, 
+A044,14,NOTE: on the PQ46 Passat the ABS sends it but the Hazard Lights do NOT
+A044,15,activate - the Body Electronics (J519/Gateway) Coding decides that.
+A044,16,Audi Q3 (8U) Firmware also suppresses it while ESC is OFF (long Press).
+A051,0,Engine Drag Torque Control (MSR / EBC)
+A051,5,Engine Drag Torque Control (MSR / EBC)
+A051,6,MSR raises Engine Torque when the driven Wheels lock up under Engine Braking.
+A051,7,0 = MSR deactivated (no Torque Request is sent)
+A051,8,1 = MSR active [Default]
+A053,0,ESP Rear-Axle Full Deceleration Mode
+A053,5,ESP Rear-Axle Full Deceleration Mode
+A053,6,Allows the ESP per-Wheel Control Mode used when both Front Wheels are in
+A053,7,ABS Control but a Rear Wheel is not.
+A053,8,0 = Mode blocked
+A053,9,1 = Mode allowed [Default]
+A055,0,Brake Disc Wiper (BDW)
+A055,3,Current,Setting
+A055,4,Current,Level
+A055,5,Brake Disc Wiper (BDW)
+A055,6,This Function is used to keep the Brake Discs dry and clear in Rainy Weather.
+A055,7,Once the Windshield Wipers are active (either manually or automatically) for
+A055,8,longer than 5 Seconds the Brake Disc Wiper will be active as well and engage
+A055,9,the Brake Pads with minimal Brake Pressure. This Procedure will be repeated
+A055,10,occasionally as long as the Windshield Wipers are active.
+A055,11, 
+A055,12,* = Brake Disc Wiping inactive
+A055,13,* = Brake Disc Wiping Level 1 active
+A055,14,* = Brake Disc Wiping Level 2 active
+A055,15, 
+A055,16,Firmware Values: 0 = Brake Disc Wiping off; 1 / 2 / 3 = active (three Levels;
+A055,17,Order of Levels unverified). Also selects a Pump/Valve Phase Calibration.
+A056,0,Trailer Stabilization
+A056,3,Stabilization,Status
+A056,5,Trailer Stabilization
+A056,6,0 = Trailer Stabilization inactive
+A056,7,1 = Trailer Stabilization active [NOT FOR PR-B27/B29/B30/B34/B35/B36/B38/B39/BU1/BU2]
+A056,8, 
+A056,9,WARNING: Trailer Stabilization MUST NOT be enabled for the following Countries
+A056,10,PR-B27/B29/B30/B34/B35/B36/B38/B39/BU1/BU2 due to Legal and Liability Concerns!
+A056,11, 
+A056,12,Firmware: 0 refuses the 0.5...1.25 Hz Yaw-Oscillation (Trailer Sway) Damper.
+A056,13,No Trailer Detection is needed - the Damper works on Yaw Oscillation alone.
+A057,0,Driver Steering Recommendation (DSR)
+A057,5,Driver Steering Recommendation (DSR)
+A057,6,Enables the Steering-Assist Interface (Lenkhilfe_3 / Bremse_9) through which
+A057,7,the ESP requests Counter-Steering Torque from the Power Steering.
+A057,8,0 = DSR off
+A057,9,1 = DSR on
+A058,0,Hydraulic Hold - Hold Pressure Trim
+A058,5,Hydraulic Hold - Hold Pressure Trim
+A058,6,0 = no Trim
+A058,7,1 = lower Hold Pressure
+A058,8,2 = higher Hold Pressure
+A059,0,Hydraulic Hold - Allowed Hold Modes
+A059,5,Hydraulic Hold - Allowed Hold Modes
+A059,6,0 = Hill Hold and Start/Stop Hold allowed
+A059,7,1 = no Hill Hold
+A059,8,2 = no Start/Stop Hold
+A059,9,Only accepted with an automatic Gearbox.
+A061,0,Vacuum Level / Hydraulic Brake Booster (HBO/HBV)
+A061,1,Brake Booster
+A061,2,Brake Booster,Status
+A061,5,Vacuum Level / Hydraulic Brake Booster (HBO/HBV)
+A061,6,The Vacuum Level specifies how the Hydraulic Brake Booster.
+A061,7,is engaged. Check the Data Plate for the Engine Type/PR-Code.
+A061,8, 
+A061,9,0 = PR-D2D/D2L+1AT/D34/D38/D42/D48/D4L/D4X+1AT/D67/D91/D93/D94/DB0/DE2/M92
+A061,10,1 = PR-D4X+1AS
+A061,11,2 = D2D+1AS/D2L+1AS/D67
+A061,12,3 = D42/D4L+1AS
+A061,13, 
+A061,14,Firmware accepts 0...3 only when the Hardware Character licenses HBV
+A061,15,(all Characters except 4). 0 also marks HBV as not available.
+A063,0,Vehicle Type Check (EPB / ABS Variant)
+A063,5,Vehicle Type Check (EPB / ABS Variant)
+A063,6,Whether a Mismatch between the EPB and ABS Variant is reported as a Fault
+A063,7,(DTC Incorrect Vehicle Type). Mismatch = the Identification Bytes sent by
+A063,8,the EPB lie outside the Windows stored in the ABS Coding.
+A063,9,0 = Check suppressed
+A063,10,1 = Check active [Default]
+A065,0,Hydraulic Brake Assist (HBA)
+A065,1,Level
+A065,2,Status
+A065,5,Hydraulic Brake Assist (HBA)
+A065,6,The Vacuum Level specifies how the Hydraulic Brake Assist.
+A065,7,is engaged. Check the Data Plate for the Engine Type/PR-Code.
+A065,8, 
+A065,9,1 = D31/D42/D4X/DB0
+A065,10,2 = D2D/D2L/D34/D38/D48/D67/D91/D93/D94
+A065,11,3 = HBA late
+A065,12,0 = HBA deactivated (Firmware selects an empty Assist Table)
+A067,0,Extended Electronic Differential Lock (XDS)
+A067,5,Extended Electronic Differential Lock (XDS)
+A067,6,The Extended  Electronic Differential Lock (XDS) is an Enhancement
+A067,7,to the existing Electronic Differential Lock (EDS) Function. In moments
+A067,8,of fast cornering XDS gives out exactly the right amount of power
+A067,9,providing pressure on the inside wheel to prevent wheel spinning.
+A067,10,The result is better traction and a reduction of any tendency to under steer.
+A067,11, 
+A067,12,0 = Extended Electronic Differential Lock (XDS) inactive [PR-1Y0]
+A067,13,1 = Extended Electronic Differential Lock (XDS) active  [PR-1Y3 & ALL Audi Q3 (8U)]
+A067,14, 
+A067,15,Firmware: with XDS inactive (0) the ESP Yaw Controller is also not allowed
+A067,16,to enter its Brake Intervention - both share one Licence Bit. Setting 1
+A067,17,enables XDS and that Entry together; they cannot be separated.
+A073,0,ESP-Off by Hazard Lights + Accelerator Pedal Sequence (Dyno Mode)
+A073,5,ESP-Off by Hazard Lights + Accelerator Pedal Sequence (Dyno Mode)
+A073,6,Ignition on, Engine OFF, Car stationary, no other DTC stored:
+A073,7,switch Hazard Lights on, then floor the Accelerator 5 Times (>=90 %),
+A073,8,then start the Engine within ~10 s. ESP is switched off (DTC 0x129 set);
+A073,9,clears when the Rear Wheels roll (approx. 3 km/h).
+A073,10,0 = Sequence blocked
+A073,11,1 = Sequence allowed [Default]
+A075,0,Rear-Wheel Brake Control Mode
+A075,5,Rear-Wheel Brake Control Mode
+A075,6,Gates a per-Wheel Brake Control Mode for the Rear Wheels that uses
+A075,8,0 / 1 [Default 1]
+A077,0,Hydraulic Learn / Test Cycle
+A077,5,Hydraulic Learn / Test Cycle
+A077,6,Enables an automatic, Mileage-scheduled ESP Hydraulic Test Cycle (Pressure
+A077,7,Build per Axle, with Checks on Pump Speed, Voltage and other Conditions).
+A077,8,0 = off
+A077,9,1-3 = on (all Values behave the same)
+A081,0,Development CAN Messages
+A081,5,Development CAN Messages
+A081,6,Enables the internal Development/Telemetry CAN Frames.
+A081,7,0 = off [Default]
+A081,8,1...7 = on (Message Set)
+A081,9,WARNING: adds Bus Load. Keep at 0 in a Vehicle.
+A094,0,Installation Park Steer Assist (PLA)
+A094,5,Installation Park Steer Assist (PLA)
+A094,6,0 = Park Steer Assist NOT installed [PR-7X0/7X1/7X2]
+A094,7,1 = Park Steer Assist installed [PR-7X5/7X6]
+A094,8,1 also enables Measuring Blocks 118/245 (PLA Interface).
+SN,TRW 450M C2
+M,4C
+V,1083

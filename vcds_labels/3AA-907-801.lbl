@@ -1,0 +1,226 @@
+001,0,Status and Coding Bits
+001,1,Status Bits 1,(Coding/Config),xxxxxxx1 = Config Byte 0x0FF2DF not valid\nxxxxxx1x = Config Byte 0x0FF2E0 is 0\nxxxx11xx = Adaptation Bytes 4/5\nxxx1xxxx = Auto-Hold installed\n1xxxxxxx = Not coded / Config invalid
+001,2,Status Bits 2,,xxxxx1xx = Automatic Transmission\nxxxx1xxx = Left Brake Motor running\nxxx1xxxx = Right Brake Motor running\n1xxxxxxx = Coding ends in 65...68
+001,3, , ,Not used
+001,4,Config Value,(Adaptation Byte 3),Raw x 102
+002,0,Brake Motors: Shut-Off Current and Caliper State
+002,1,Shut-Off Current,Brake Left,Specification: 15.0...19.0 A\nInvalid while the Motor is running
+002,2,Shut-Off Current,Brake Right,Specification: 15.0...19.0 A\nInvalid while the Motor is running
+002,3,Caliper State,Brake Left,2 = Applied\n3 = Released\n5 = Motor running\n0/7/8 = Intermediate States
+002,4,Caliper State,Brake Right,2 = Applied\n3 = Released\n5 = Motor running\n0/7/8 = Intermediate States
+003,0,Function and Warning Lamps
+003,1,Lamp,Brake Applied (P),Range: Lamp ON/Lamp OFF/Flashing\nON when both Calipers are applied
+003,2,Warning Lamp,Parking Brake,Range: Lamp ON/Lamp OFF/Flashing\nFlashes on a Fault; ON for Bulb Check after Ignition ON
+003,3,Function Lamp,Parking Brake,Range: Lamp ON/Lamp OFF/Flashing
+003,4,Function Lamp,Auto-Hold,Range: Lamp ON/Lamp OFF/Flashing
+004,0,Lamp / Acceleration / Rotation Rate (Sensor Cluster in J540)
+004,1,Function Lamp,Shift-Lock,Range: Lamp ON/Lamp OFF
+004,2,Sensor (G200) for,Lateral Accelerat.,Specification (Standing): ± 1.5 m/s²
+004,3,Sensor (G202) for,Rotation Rate,Specification (Standing): ± 1.5 °/s
+004,4,Sensor (G251) for,Longitudinal Accel.,Specification (Standing): ± 1.5 m/s²
+005,0,Operating Counters / Accelerator / Auto-Hold
+005,1,Operating Counter,Brake Left,1 Operation are 2 Load Changes
+005,2,Operating Counter,Brake Right,1 Operation are 2 Load Changes
+005,3,Accelerator Pedal,Position,0...100 %\nFrom Engine Control Module (CAN Motor_3)
+005,4,Auto-Hold,Function,Range: ON/OFF\nShown only with Auto-Hold coded
+006,0,Voltage Supply
+006,1,Voltage,Brake Left,Specification: 10.5...14.5 V\nMeasured across the Motor Output
+006,2,Voltage,Brake Right,Specification: 10.5...14.5 V\nMeasured across the Motor Output
+006,3,Voltage,Terminal 30,Specification: 10.5...14.5 V
+006,4,Status,Terminal 15,Range: Term. 15 ON/Term. 15 OFF\nCAN Signal checked against the Terminal 15 Input
+007,0,Buttons and Brake Light Switch
+007,1,Button (E538),Parking Brake,Range: not oper./Close/Open
+007,2,Button (E540),Auto-Hold,Range: operated/not oper.\nShown only with Auto-Hold coded
+007,3,Brake Light Switch,(F) Status,Range: ON/OFF\nSignal from Engine Control Module (CAN Motor_2)
+007,4,Driver Request,Parking Brake,Range: not oper./Close/Open
+008,0,Driver Presence Inputs
+008,1,Clutch Pedal Travel,,0 = 0 %\n250 = 100 %\nManual Transmission only
+008,2,Back-Up Light,,Range: ON/OFF
+008,3,Drivers Door,,Range: Door Open/Door Closed
+008,4,Belt Inquiry,Front Driver Side,Range: Belt Yes/Belt No
+009,0,Event Memory (History Recorder)
+009,1,Event Counter,Record 1,
+009,2,Mileage,Record 1 last Event,km (low 16 Bits)
+009,3,Event Counter,Record 2,
+009,4,Mileage,Record 2 last Event,km (low 16 Bits)
+010,0,Event Memory (History Recorder)
+010,1,Mileage,Last Event,km
+010,2,History Value,,
+010,3,History Value,,
+010,4,History Value,,
+012,0,Auto-Hold Status
+012,1,Auto-Hold,Status Bits,xxxxxx1x = Available\nxxxxx1xx = Function ON\nxxx1xxxx = Lamp ON/Flashing\nxx1xxxxx = Active (holding)\nx1xxxxxx = Input Signals valid\n1xxxxxxx = Preconditions OK\nShown only with Auto-Hold coded
+012,2,Auto-Hold,Config Flag,
+012,3,Auto-Hold,Counter,
+012,4,Auto-Hold,Counter,
+014,0,CAN Network Status
+014,1,CAN,Network Mgmt. awake,Range: ON/OFF
+014,2,ABS (J104),Status Bit (CAN 0x1C1),
+014,3,Status Bits,,
+014,4,Config Flag,(Adaptation Byte 12),
+019,0,Engine and Transmission Identification (from CAN)
+019,1,Engine,Type,From Motor_Flexia
+019,2,Engine,Displacement,x 0.1 l
+019,3,Transmission,Code,0x0F = Manual\n0x0A/0x0B = Automatic
+019,4,Engine,Power,kW
+040,0,Learned Threshold - Input 1 (see Adaptation Channel 040)
+040,1,Input Voltage,(raw),ADC Counts (0...1023)
+040,2,Threshold,(raw),ADC Counts
+040,3,Threshold,Status,0 = Not learned\n1 = Default\n2 = Learned
+041,0,Learned Threshold - Input 2 (see Adaptation Channel 041)
+041,1,Input Voltage,(raw),ADC Counts (0...1023)
+041,2,Threshold,(raw),ADC Counts
+041,3,Threshold,Status,0 = Not learned\n1 = Default\n2 = Learned
+042,0,Learned Threshold - Input 3 (see Adaptation Channel 042)
+042,1,Input Voltage,(raw),ADC Counts (0...1023)
+042,2,Threshold,(raw),ADC Counts; Default follows Battery Voltage
+042,3,Threshold,Status,0 = Not learned\n1 = Default\n2 = Learned
+080,0,ABS Value (CAN 0x1C1) - shown in Group 207
+090,0,Drive-Away Release (shown in Group 217)
+091,0,Drive-Away Learning (shown in Group 218)
+092,0,Vehicle Identification (shown in Group 219)
+093,0,Versions (shown in Group 220)
+097,0,Versions (shown in Group 224)
+125,0,CAN-Databus Communication (Powertrain)
+125,1,Brake Electronics,(J104),Range: ABS 1/ABS 0\nSpecification: ABS 1
+125,2,Airbag,(J234),Range: Airbag 1/Airbag 0\nSpecification: Airbag 1
+125,3,Transmission,,Range: Transmission 1/Transmission 0\nAutomatic Transmission only
+125,4,Engine,,Range: Engine 1/Engine 0\nSpecification: Engine 1
+126,0,CAN-Databus Communication (Powertrain)
+126,1,Gateway,(J533),Range: Gateway 1/Gateway 0\nSpecification: Gateway 1
+126,4,Immobilizer,,Range: Immobilizer 1/Immobilizer 0\nSpecification: Immobilizer 1
+207,0,ABS Value (CAN 0x1C1) (Group 080 Fields 5-8)
+207,1,ABS Value,(CAN 0x1C1 Bytes 4/5),Approx. Raw x 0.8; at 100 or more the Brake can re-clamp
+217,0,Drive-Away Release (Group 090 Fields 5-8)
+217,1,Release Torque,at current Slope,x 100
+217,2,Release Torque,Full-Slope Reference,x 100
+217,3,Calibration,,Manual Transmission only
+217,4,Learned Value,,Manual Transmission only
+218,0,Drive-Away Learning (Group 091 Fields 5-8)
+218,1,Learned Drive-Away,Torque,Manual Transmission only
+218,2,Learning,Counter,0...10; Manual Transmission only
+219,0,Vehicle Identification (Group 092 Fields 5-8)
+219,1,VIN,(from CAN mIdent),Model Code + Serial Number
+220,0,Versions (Group 093 Fields 5-8)
+220,2,Version,Satellite Controller,Software of the ATmega Co-Processor
+220,3,Version,Software,
+220,4,Version,Hardware,
+224,0,Versions (Group 097 Fields 5-8)
+224,1,Variant,(from Coding),
+224,2,Hardware,Version,
+224,3,Diagnostic,Library Version,
+B006,0,Close Rear Parking Brake (after Pad Change/Repair)
+B006,1,Current,Left Motor,
+B006,2,State,Left Caliper,2 = Applied / 3 = Released / 5 = Motor running
+B006,3,Current,Right Motor,
+B006,4,State,Right Caliper,2 = Applied / 3 = Released / 5 = Motor running
+B006,11,Prerequisites:
+B006,12,- Connect Battery Charger as per Factory Repair Manual to prevent Low Voltage.
+B006,13,- Make sure the Elektronic Parking Brake (EPB) is NOT applied. Cycle it if necessary.
+B006,14,- See Ross-Tech WIKI and Factory Repair Manual for further Instructions.
+B007,0,Open Rear Parking Brake (prior Pad Change/Repair)
+B007,1,Current,Left Motor,
+B007,2,State,Left Caliper,2 = Applied / 3 = Released / 5 = Motor running
+B007,3,Current,Right Motor,
+B007,4,State,Right Caliper,2 = Applied / 3 = Released / 5 = Motor running
+B007,11,Prerequisites:
+B007,12,- Battery Charger connected to prevent Low Voltage Conditions
+B007,13,- No Motor Fault stored.
+B007,14,- See Ross-Tech WIKI and Factory Repair Manual for further Instructions.
+B010,0,Parking Brake Function Test
+B010,1,Current,Left Motor,
+B010,2,State,Left Caliper,2 = Applied / 3 = Released / 5 = Motor running
+B010,3,Current,Right Motor,
+B010,4,State,Right Caliper,2 = Applied / 3 = Released / 5 = Motor running
+B073,0,Coding Lock - Auto-Hold Endings (toggle)
+B073,1,Status,,Login 55073 required. Each Start toggles the Lock.\nLock ON: a new Coding ending in 7 or 8 (x57/x58/x67/x68) is refused.
+B078,0,Coding Lock - Drive-Away Release Endings (toggle)
+B078,1,Status,,Login 11642 required. Each Start toggles the Lock.\nLock ON: a new Coding ending in 6 or 7 (x56/x57/x66/x67) is refused.
+B081,0,Production Flag (EEPROM 0x0E1A)
+B081,1,Status,,Login 44181 + Session 0x86 required. Writes the Boot Vector Selector - DO NOT USE.
+B105,0,Reset Learned Values to Default
+B105,1,Status,,Session 0x86 only. Resets EEPROM Defaults and all learned/adapted Values.
+A001,0,Vehicle Variant Flag
+A001,5,Vehicle Variant Flag
+A001,6,Set automatically on every Coding: 1 when the Model Digits are 22...27, 0 for 21.
+A001,7,No Login required.
+A002,0,Dynamic Emergency Braking via ESP (EPB Switch while driving)
+A002,5,Dynamic Emergency Braking via ESP (EPB Switch while driving)
+A002,6,0 = Switch held while driving requests Deceleration from the ABS/ESP (about -6 m/s2); Rear Calipers only if the ABS does not confirm (Default)
+A002,7,1 = Rear Calipers only (no ESP Request)
+A002,8,Login 20002 (do not change Session after Login).
+A004,0,Feature Flag (Ch 4)
+A004,5,Feature Flag (Ch 4)
+A004,6,0/1, Default 1. Login 22004.
+A005,0,Dynamic Braking - Deceleration Step
+A005,5,Dynamic Braking - Deceleration Step
+A005,6,2...8, Default 6. Scales the Deceleration the EPB requests from the ABS while the Switch is held at Speed.
+A005,7,Login 22105.
+A007,0,Auto-Hold / Drive-Away - Driver Belt required
+A007,5,Auto-Hold / Drive-Away - Driver Belt required
+A007,6,1 = Driver Belt must be fastened (Airbag_1) (Default)
+A007,7,0 = Belt not checked (Auto-Hold without Belt)
+A007,8,Login 33107. Driver-present check of the Auto-Hold and of the Release Task.
+A008,0,Auto-Hold / Drive-Away - Driver Door closed required
+A008,5,Auto-Hold / Drive-Away - Driver Door closed required
+A008,6,1 = Driver Door must be closed (Gate_Komf_1) (Default)
+A008,7,0 = Door not checked (Auto-Hold with open Door)
+A008,8,Login 44008. Driver-present check of the Auto-Hold and of the Release Task.
+A012,0,Auto-Hold Operation - Cluster Menu
+A012,5,Auto-Hold Operation - Cluster Menu
+A012,6,1 = Auto-Hold switched in the Instrument Cluster Menu (EPB sends EP1_AutoHold_zul)
+A012,7,2 = Auto-Hold by Button, no Menu (Default)
+A012,8,0 = Neither. No Login required. Effective only with Coding ending 7/8.
+A021,0,Drive-Away Learned Value (Manual Transmission)
+A021,5,Drive-Away Learned Value (Manual Transmission)
+A021,6,120...150, Default 135. Reads 255 with Automatic Transmission. See Group 218.
+A022,0,Feature Flag (Ch 22)
+A022,5,Feature Flag (Ch 22)
+A022,6,0/1, Default 0. No Login required.
+A040,0,Learned Threshold - Input 1
+A040,5,Learned Threshold - Input 1
+A040,6,0...250 = learned Value, 255 = use Default. See Group 040.
+A041,0,Learned Threshold - Input 2
+A041,5,Learned Threshold - Input 2
+A041,6,0...250 = learned Value, 255 = use Default. See Group 041.
+A042,0,Learned Threshold - Input 3
+A042,5,Learned Threshold - Input 3
+A042,6,0...250 = learned Value, 255 = use Default (follows Battery Voltage). See Group 042.
+A043,0,Feature Flag (Ch 43)
+A043,5,Feature Flag (Ch 43)
+A043,6,0/1, Default 1. Login 33143.
+A063,0,ABS Identification Check
+A063,5,ABS Identification Check
+A063,6,1 = Compare the ABS Identification Echo (CAN 0x4C1) with the Model Digits of the Coding; Mismatch = Fault (DEM 0x5F) (Default)
+A063,7,0 = Check off. The Coding is never reset by this Check.
+A063,8,Note: The VIN Check (VIN Digits 7-8 against the Model) stays active with 0 and resets the Coding to 10000.
+A063,9,Login 44163.
+A080,0,Feature Flag (Ch 80)
+A080,5,Feature Flag (Ch 80)
+A080,6,0/1, Default 0. Login 44080.
+C00,Parking Brake (J540) Coding
+C01,00??xxx: Model
+C02,21 = VW Passat Limousine/Wagon (3C2/3C5)
+C03,21 = VW Passat Coupe (357) [with Dashboard Switch]
+C04,22 = VW Passat Coupe (357/358) & Limousine/Wagon (362/365) [with Console Switch]
+C05,23 = VW Tiguan (5N1 / < MY 2011)
+C06,24 = Seat Alhambra (71) / VW Sharan (7N)
+C07,25 = Audi Q3 (8U)
+C08,26 = VW Tiguan (5N2 / MY 2012 >)
+C09,27 = VW Passat B6 (3C2/3C5) [with Dashboard Switch, newer ABS Ident like 22]
+C10,Note: VIN Digits 7-8 must match the Model (21/22/27: 35/3C/AN/99/9X, 23/26: 5N/59/AX, 24: 7N/BB/71, 25: 8U/FS), else the Coding is reset (also with Adaptation Ch 63 = 0). 21/27 and 22...26 decode the Switch differently: 21/27 with the Console Switch give a Switch Fault (DEM 0x09).
+C11,00xx?xx: Warning/Status (Note: Replacement Modules may be coded different!)
+C12,0 = (P) Lamp ON unless both Calipers are confirmed open (< 3AA-907-801-E)
+C13,1 = (P) Lamp ON only when both Calipers are confirmed closed; other States on the red Brake Warning Lamp (3AA-907-801-G >)
+C14,00xxx?x: Options
+C15,5 = Start/Stop System NOT installed
+C16,6 = Start/Stop System installed [PR-7L6]
+C17,00xxxx?: Drive-Away Release / Auto-Hold
+C18,5 = Neither (Release by Switch only)
+C19,6 = Automatic Drive-Away Release, Auto-Hold NOT installed [PR-UH1]
+C20,7 = Automatic Drive-Away Release + Auto-Hold installed [PR-UH2]
+C21,8 = Auto-Hold only (Drive-Away Release only out of an Auto-Hold Hold)
+C22,Firmware accepts endings 55...58 / 65...68 only; anything else resets the Coding to 10000.
+C23,Note: After Coding the Ignition has to be Shut Off for at least 45 Seconds.
+SN,EPB Generation 4
+V,F74
